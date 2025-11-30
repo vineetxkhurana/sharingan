@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sharingan</title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{width:220px;font:14px system-ui,sans-serif;background:#1a1a2e;color:#eee;padding:16px}
+        h1{font-size:16px;margin-bottom:14px;color:#ff6b9d}
+        .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+        .toggle{position:relative;width:44px;height:22px}
+        .toggle input{opacity:0;width:0;height:0}
+        .slider{position:absolute;cursor:pointer;inset:0;background:#333;border-radius:22px;transition:.2s}
+        .slider::before{content:'';position:absolute;width:16px;height:16px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+        input:checked+.slider{background:#ff6b9d}
+        input:checked+.slider::before{transform:translateX(22px)}
+        label.lbl{display:block;margin-bottom:6px;color:#aaa;font-size:12px}
+        select{width:100%;padding:8px;background:#2a2a4a;color:#eee;border:1px solid #444;border-radius:4px;font-size:13px}
+        select:focus{outline:none;border-color:#ff6b9d}
+        .status{margin-top:10px;padding:6px;background:#2a2a4a;border-radius:4px;font-size:11px;color:#888;text-align:center}
+        .status.on{color:#4ade80}
+    </style>
+</head>
+<body>
+    <h1>🎨 Sharingan</h1>
+    <div class="row">
+        <span>Enable</span>
+        <label class="toggle"><input type="checkbox" id="tog"><span class="slider"></span></label>
+    </div>
+    <label class="lbl" for="mode">Filter Mode</label>
+    <select id="mode">
+        <option value="off">Off</option>
+        <option value="protanopia">Protanopia</option>
+        <option value="deuteranopia">Deuteranopia</option>
+        <option value="edge">Edge Enhance</option>
+    </select>
+    <div class="status" id="st">Inactive</div>
+    <script src="popup.js"></script>
+</body>
+</html>
